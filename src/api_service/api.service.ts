@@ -2,7 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 
 // const BASE_URL = 'http://192.168.0.94:8080/api';
-const BASE_URL = 'http://10.10.19.4:8080/api';
+// const BASE_URL = 'http://10.10.19.4:8080/api';
+const BASE_URL = 'http://10.143.57.182:8080/api';
 const TOKEN_KEY = 'jwt_token';
 
 export async function secureFetch<T>(
@@ -21,8 +22,8 @@ export async function secureFetch<T>(
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  // 🧠 Log informativo para debug
-  console.log('🔍 secureFetch DEBUG ->', {
+  // Log informativo para debug
+  console.log(' secureFetch DEBUG ->', {
     url,
     method: config.method || 'GET',
     token: token ? token.substring(0, 15) + '...' : 'SIN TOKEN',

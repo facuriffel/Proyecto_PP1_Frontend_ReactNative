@@ -7,11 +7,11 @@ import { PlatoCreacionDTO, PlatoMenuDTO, ProduccionDiaDTO } from '../types/api_t
 // --- DEFINICIÓN DE ENDPOINTS ---
 const ADMIN_PLATO_ENDPOINT = '/admin/platos';
 const ADMIN_MENU_ENDPOINT = '/menu/admin';
-const MENU_LECTURA_ENDPOINT = '/menu'; // 🚨 Endpoint de lectura general (GET /api/menu)
+const MENU_LECTURA_ENDPOINT = '/menu'; //  Endpoint de lectura general (GET /api/menu)
 
-// ---------------------------------------------------------------------
+
 // INTERFACES INTERNAS
-// ---------------------------------------------------------------------
+
 
 /**
  * Define el DTO para el Ítem de la Oferta que va dentro del cuerpo de la petición.
@@ -32,9 +32,9 @@ interface MenuDiaPublicacionDTO {
 }
 
 
-// ---------------------------------------------------------------------
+
 // 1. GESTIÓN DEL CATÁLOGO DE PLATOS (CRUD)
-// ---------------------------------------------------------------------
+
 
 /**
  * Obtiene todos los platos del catálogo (Requiere token ADMIN).
@@ -63,12 +63,12 @@ export const eliminarPlatoCatalogo = (idPlato: number) => {
 };
 
 
-// ---------------------------------------------------------------------
+
 // 2. GESTIÓN DE OFERTA DIARIA (Menú y Stock)
-// ---------------------------------------------------------------------
+
 
 /**
- * FUNCIÓN FALTANTE: Obtiene los menús cargados para una fecha específica.
+ * Obtiene los menús cargados para una fecha específica.
  * Usa: GET /api/menu?fecha=YYYY-MM-DD
  * NOTA: Esta ruta es necesaria para que el administrador vea qué ya publicó en el calendario.
  */

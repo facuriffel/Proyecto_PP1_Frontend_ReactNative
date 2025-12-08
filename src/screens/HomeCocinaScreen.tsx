@@ -27,9 +27,9 @@ interface PlatoMenuDTO { idMenuPlato: number; idPlato: number; nombre: string; d
 interface MenuCreacionDTO { platoId1: number; platoId2: number; fecha: string; stock: number; }
 
 
-// ---------------------------------------------------------------------
+
 // LÓGICA DE DÍAS Y FECHAS (CORREGIDA)
-// ---------------------------------------------------------------------
+
 
 function generarMapeoSemanaProxima() {
     const today = new Date();
@@ -50,9 +50,9 @@ function generarMapeoSemanaProxima() {
 const mapeoDias = generarMapeoSemanaProxima();
 
 
-// ---------------------------------------------------------------------
+
 // COMPONENTE PRINCIPAL
-// ---------------------------------------------------------------------
+
 
 const HomeCocinaScreen: React.FC = () => {
     // ESTADOS
@@ -63,7 +63,7 @@ const HomeCocinaScreen: React.FC = () => {
     });
     const [isEditingPlato, setIsEditingPlato] = useState(false); 
 
-    // 🚨 2. LÓGICA DE DÍAS (Reutilizada de Empleado)
+    // 2. LÓGICA DE DÍAS (Reutilizada de Empleado)
     const [diaActivo, setDiaActivo] = useState("Lunes"); // Estado para el día (String)
     const [menusDelDia, setMenusDelDia] = useState<PlatoMenuDTO[]>([]); 
     const [isLoadingMenus, setIsLoadingMenus] = useState(false);
@@ -72,9 +72,9 @@ const HomeCocinaScreen: React.FC = () => {
         platoId1: 0, platoId2: 0, fecha: mapeoDias[diaActivo], stock: 10 
     });
 
-    // ---------------------------------------------------------------------
+    
     // FUNCIONES DE CARGA Y EFECTOS
-    // ---------------------------------------------------------------------
+    
 
     const cargarCatalogo = async () => {
         setIsLoadingCatalogo(true);
@@ -115,9 +115,9 @@ const HomeCocinaScreen: React.FC = () => {
         setMenuForm(prev => ({ ...prev, fecha: mapeoDias[diaActivo] })); 
     }, [diaActivo]); // Se dispara cuando diaActivo cambia
     
-    // ---------------------------------------------------------------------
+    
     // HANDLERS (Lógica de Acciones)
-    // ---------------------------------------------------------------------
+    
 
     //  HANDLER DE CAMBIO DE DÍA (Pasado a BarraDias)
     const handleDiaChange = (dia: string) => {
@@ -203,9 +203,9 @@ const HomeCocinaScreen: React.FC = () => {
     const platoOpciones = catalogo.map(p => ({ label: `${p.nombre} (${p.categoria})`, value: p.id || 0 }));
 
 
-    // ---------------------------------------------------------------------
+    
     // RENDERIZADO
-    // ---------------------------------------------------------------------
+    
 
     if (isLoadingCatalogo && catalogo.length === 0) {
         return <View style={styles.center}><ActivityIndicator size="large" color="#388E3C" /></View>;
@@ -348,12 +348,12 @@ const HomeCocinaScreen: React.FC = () => {
         </SafeAreaView>
     );
 };
-// ---------------------------------------------------------------------
+
 // ESTILOS
-// ---------------------------------------------------------------------
+
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: "#f9f9f9" },
+  safeArea: { flex: 1, backgroundColor: "#DFF3E1" },
   header: {
     backgroundColor: "#388E3C",
     paddingVertical: 15,
@@ -406,9 +406,9 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     borderRadius: 5,
     marginBottom: 10,
-    overflow: "hidden",
+    // overflow: "hidden",
   },
-  picker: { height: 40 },
+  picker: { height: 50 },
   errorText: { color: "red", textAlign: "center", marginVertical: 15 },
 
   // ITEMS DE LISTADO
@@ -433,7 +433,7 @@ const styles = StyleSheet.create({
 
   // Menús
   menuItemContainer: {
-    backgroundColor: "#E8F5E9",
+    backgroundColor: "#ffffffff",
     padding: 10,
     borderRadius: 8,
     marginVertical: 5,

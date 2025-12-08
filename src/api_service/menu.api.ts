@@ -1,6 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const API_BASE_URL = "http://192.168.0.94:8080/api";
+// const API_BASE_URL = "http://192.168.0.94:8080/api";
+const API_BASE_URL = 'http://10.143.57.182:8080/api';
+// const API_BASE_URL = 'http://10.10.19.4:8080/api';
 
 async function getAuthToken() {
     return await AsyncStorage.getItem("jwt_token");

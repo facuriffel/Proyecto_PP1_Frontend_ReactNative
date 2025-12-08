@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 
 type Props = {
@@ -7,10 +7,15 @@ type Props = {
 };
 
 export default function BotonCerrarSesion({ titulo = "Cerrar sesión", onPress }: Props) {
+  const [presionado, setPresionado] = useState(false);
+
   return (
     <TouchableOpacity 
-      style={styles.boton} 
-      onPress={onPress} // llama la función que recibe desde ConfiguracionScreen
+      style={[styles.boton, presionado && styles.botonPresionado]}
+      onPress={onPress}
+      activeOpacity={1}
+      onPressIn={() => setPresionado(true)}
+      onPressOut={() => setPresionado(false)}
     >
       <Text style={styles.texto}>{titulo}</Text>
     </TouchableOpacity>
@@ -19,16 +24,18 @@ export default function BotonCerrarSesion({ titulo = "Cerrar sesión", onPress }
 
 const styles = StyleSheet.create({
   boton: {
-    backgroundColor: '#00AC063B', 
+    backgroundColor: '#E57373',
     paddingVertical: 12,
     paddingHorizontal: 100,
     borderRadius: 100,
     alignItems: 'center',
     marginTop: 50,
   },
+  botonPresionado: {
+    backgroundColor: '#e75555ff', 
+  },
   texto: {
-    color: '#444',
+    color: 'white',
     fontWeight: 'bold',
-    fontSize: 16,
   },
 });

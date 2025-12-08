@@ -60,7 +60,7 @@ export const ConfiguracionScreen: React.FC<ConfiguracionScreenProps> = ({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "rgba(150, 200, 150, 0.1)",
+    backgroundColor: "#DFF3E1",
   },
   header: {
     backgroundColor: "#388E3C",

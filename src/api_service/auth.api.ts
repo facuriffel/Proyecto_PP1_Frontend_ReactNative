@@ -2,7 +2,8 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // const BASE_URL = 'http://192.168.0.94:8080/api';
-const BASE_URL = 'http://10.10.19.4:8080/api';
+// const BASE_URL = 'http://10.10.19.4:8080/api';
+const BASE_URL = 'http://10.143.57.182:8080/api';
 
 const TOKEN_KEY = 'jwt_token';
 const ROLE_KEY = 'user_role';

@@ -7,7 +7,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // Importar las nuevas funciones de API
 import { obtenerPerfil, actualizarPerfil } from '../api_service/usuario.api';
-// 🚨 Importar el tipo de datos
+// Importar el tipo de datos
 import { UsuarioPerfilDTO } from '../types/api_types';
 
 // Asumimos que tienes estos componentes
@@ -47,7 +47,7 @@ export const InfoPersonalScreen: React.FC = () => {
     }, []);
 
     // --- 2. MANEJO DE CAMBIOS EN INPUTS ---
-    // (Esta función actualiza el estado 'perfil' mientras escribes)
+    // (Esta función actualiza el estado 'perfil' mientras escribo)
     const handleInputChange = (field: keyof UsuarioPerfilDTO, value: string) => {
         setPerfil(prev => ({
             ...prev,
@@ -91,7 +91,7 @@ export const InfoPersonalScreen: React.FC = () => {
 
                 <View style={styles.formContainer}>
                     
-                    {/* 🚨 Usamos los estilos y estructura de tu HTML */}
+                    {/* Usamos los estilos y estructura de tu HTML */}
                     <View style={styles.formGroup}>
                         <Text style={styles.label}>Nombre (s)</Text>
                         <TextInput
@@ -112,7 +112,7 @@ export const InfoPersonalScreen: React.FC = () => {
                         />
                     </View>
 
-                    {/* 🚨 CAMPO MODIFICADO a Dirección */}
+                    {/*  CAMPO MODIFICADO a Dirección */}
                     <View style={styles.formGroup}>
                         <Text style={styles.label}>Dirección</Text>
                         <TextInput
@@ -158,12 +158,12 @@ export const InfoPersonalScreen: React.FC = () => {
     );
 };
 
-// ---------------------------------------------------------------------
+
 // ESTILOS
-// ---------------------------------------------------------------------
+
 
 const styles = StyleSheet.create({
-    safeArea: { flex: 1, backgroundColor: 'rgba(150, 200, 150, 0.1)' },
+    safeArea: { flex: 1, backgroundColor: "#DFF3E1" },
     container: { flex: 1, paddingHorizontal: 20 },
     loaderContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
     formContainer: {
